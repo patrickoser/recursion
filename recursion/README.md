@@ -1,0 +1,1 @@
+# Solving TOP problem for contains, my answer is probably not right and definitely different their solution.
