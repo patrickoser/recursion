@@ -47,7 +47,8 @@ function App() {
     }
   }
 
-  
+  // TOP recusion totalIntegers problem
+  // My solution
   function totalIntegers(numbers, count = 0) {
     // Check if numbers is an object, if true assign its values back to numbers but now its normalized to an array.
     if (typeof numbers === "object") numbers = Object.values(numbers)
@@ -72,7 +73,28 @@ function App() {
     return otherArr.length > 0 ? count + totalIntegers(otherArr) : count
   }
 
-  count + totalIntegers(otherArr)
+  // Their solution
+  // The extra null check is required since typeof null === "object" evaluates to true
+  const isObject = (value) => typeof value === 'object' && value !== null;
+
+  const totalIntegers = function (obj) {
+    let count = 0;
+
+    if (!isObject(obj)) {
+      return;
+    }
+
+    const elements = Object.values(obj);
+
+    for (const el of elements) {
+      if (Number.isInteger(el)) {
+        count++;
+      } else if (isObject(el)) {
+        count += totalIntegers(el);
+      }
+    }
+    return count;
+  };
 
   console.log(collatz(5))
   
